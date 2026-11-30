@@ -103,6 +103,12 @@ class App extends Component {
       this.scrollToPopularMovies()
     }
   }
+  handleAddMovies = (movie) => {
+    this.setState((prevState) => {
+      return {movies: [...prevState.movies, movie]}
+    })
+    console.log("handleAddMovie")
+  }
   render() {
     // const favoriteMoviesIds = this.state.favoriteMoviesCounter.map((movie) => movie.id)
     // console.log(this.state.searchQuery)
@@ -143,7 +149,7 @@ class App extends Component {
             favoriteMoviesCount={this.state.favoriteMoviesCounter.length}
           />
         </>
-        <AddMovieForm></AddMovieForm>
+        <AddMovieForm handleAddMovies={this.handleAddMovies}></AddMovieForm>
         <Footer></Footer>
       </div>
     );

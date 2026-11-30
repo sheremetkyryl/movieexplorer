@@ -11,9 +11,10 @@ export default function MovieCard({ card, favoriteMoviesCouterToggle, onOpenMovi
       <div className={cardStyles.image}>
         <img
           className={cardStyles.image}
-          src={card.image}
+          src={card.image || breakIcon}
           alt={card.name}
           onError={(e) => {
+            console.log(e)
             e.currentTarget.onerror = null;
             e.currentTarget.src = breakIcon;
           }}
