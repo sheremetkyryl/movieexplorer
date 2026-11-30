@@ -1,3 +1,4 @@
+import React from "react";
 import Header from "./components/header/Header";
 import Hero from "./components/Hero/Hero";
 import MovieCard from "./components/MovieCard/MovieCard";
@@ -9,6 +10,8 @@ import MovieList from "./components/MovieList/MovieList";
 import SearchInput from "./components/Input/SearchInput";
 import UserDetailButton from "./components/UserDetailButton/UserDetailButton";
 import Footer from "./components/Footer/Footer"
+import AddMovieForm from "./components/Forms/AddMovieForm";
+
 
 import "./css/style.css";
 import "./scss/style.scss";
@@ -41,6 +44,7 @@ import { type } from "@testing-library/user-event/dist/type";
 // }
 
 class App extends Component {
+  popularMoviesRef = React.createRef()
   //СТан компонента, тепер коли оновлюватимемо стан буде відбуватись ререндеринг з актуальними
   // змінами
   state = {
@@ -51,6 +55,7 @@ class App extends Component {
     randomMovie: data.movies[Math.floor(Math.random() * data.movies.length)],
     favoriteMoviesCounter: [],
     movies: data.movies,
+    searchQuery: ""
   };
 
   favoriteMoviesCouterToggle = (value) => {
@@ -80,26 +85,47 @@ class App extends Component {
 
   };
 
+
+  getVisibleMovies = () => {
+    const query = this.state.searchQuery.trim().toLowerCase()
+    if(query === "") {
+      return this.state.movies
+    } else {
+      return this.state.movies.filter(movie => movie.name.toLowerCase().includes(query))
+    }
+  }
+  scrollToPopularMovies = () => {
+    this.popularMoviesRef.current.scrollIntoView({behavior: "smooth", block: "start"})
+  }
+    handleSearchChange = (inputQuery) => {
+    this.setState({searchQuery: inputQuery})
+    if(this.state.searchQuery.trim()) {
+      this.scrollToPopularMovies()
+    }
+  }
   render() {
-    const favoriteMoviesIds = this.state.favoriteMoviesCounter.map((movie) => movie.id)
+    // const favoriteMoviesIds = this.state.favoriteMoviesCounter.map((movie) => movie.id)
+    // console.log(this.state.searchQuery)
+    const visibleMovies = this.getVisibleMovies()
     return (
       <div className="layout">
         <>
           <Header>
             <div className="wrapper">
-              <SearchInput></SearchInput>
+              <SearchInput value={this.state.searchQuery} onChange={this.handleSearchChange}></SearchInput>
               <UserProfile {...this.state.account} />
             </div>
           </Header>
           <Hero movie={this.state.randomMovie} />
           <SectionMovies
+          sectionRef = {this.popularMoviesRef}
             title="Popular Movies"
             link={{ href: "#", text: "View all" }}
           >
             <MovieList
               favoriteMoviesCouterToggle={this.favoriteMoviesCouterToggle}
-              movies={this.state.movies}
-              favoriteMoviesIds={favoriteMoviesIds}
+              movies={visibleMovies}
+              // favoriteMoviesIds={favoriteMoviesIds}
             ></MovieList>
           </SectionMovies>
 
@@ -117,7 +143,7 @@ class App extends Component {
             favoriteMoviesCount={this.state.favoriteMoviesCounter.length}
           />
         </>
-
+        <AddMovieForm></AddMovieForm>
         <Footer></Footer>
       </div>
     );

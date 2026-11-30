@@ -1,9 +1,9 @@
 import styles from "./SectionMovies.module.css";
 import { FaArrowRightLong } from "react-icons/fa6";
 
-export default function SectionMovies({ title, description, link, children }) {
+export default function SectionMovies({ title, description, link, children, sectionRef }) {
   return (
-    <section className="section">
+    <section ref={sectionRef} className="section">
       <div className="container">
       <div className={styles.content}>
         <h2>{title}</h2>

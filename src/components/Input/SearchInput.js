@@ -12,20 +12,18 @@ import { Component } from "react";
 // }
 
 export default class SearchInput extends Component {
-  state = {
-    text: "",
-  };
 
   handleChange = (e) => {
-    this.setState({ text: e.target.value });
+    this.props.onChange(e.target.value)
   };
 
   render() {
+    const { value } = this.props
     return (
       <>
         <input
           className={styles.search}
-          value={this.state.text}
+          value={value}
           onChange={this.handleChange}
           type="search"
           placeholder="Search movies..."

@@ -1,18 +1,7 @@
 import PropTypes from "prop-types";
 import styled from "styled-components";
 import styles from './Hero.module.css'
-export default function Hero({ movie }) {
-  // const movie = {
-  //   name: "Interstellar",
-  //   rating: 8.7,
-  //   release: 2014,
-  //   genre: ["Sci-Fi", "Adventure", "Drama"],
-  //   description:
-  //     "Explorers travel through a wormhole in space in an attempt toensure humanity's survival.",
-  //   id: 1024,
-  // };
-
-  const FeaturedSpan = styled.span`
+ const FeaturedSpan = styled.span`
     font-family: "Outfit", sans-serif;
     font-weight: 700;
     font-size: 12px;
@@ -43,6 +32,18 @@ align-items: center;
 gap: 4px;
 cursor: pointer;
 `;
+export default function Hero({ movie }) {
+  // const movie = {
+  //   name: "Interstellar",
+  //   rating: 8.7,
+  //   release: 2014,
+  //   genre: ["Sci-Fi", "Adventure", "Drama"],
+  //   description:
+  //     "Explorers travel through a wormhole in space in an attempt toensure humanity's survival.",
+  //   id: 1024,
+  // };
+
+ 
   return (
     <section className={`section ${styles.section}`}>
       <div className="container">
@@ -55,7 +56,7 @@ cursor: pointer;
         <div className={styles.dot}/>
         <ul className={styles.list}>
           {movie.genre.length > 0
-            ? movie.genre.map((item) => <li className={styles.genre}>{item}</li>)
+            ? movie.genre.map((item, index) => <li key={index} className={styles.genre}>{item}</li>)
             : "genre is not found"}
         </ul>
       </div>
